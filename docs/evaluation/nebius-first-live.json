@@ -1,0 +1,270 @@
+{
+  "date": "2026-10-11",
+  "mode": "live_nebius_synthetic_development",
+  "endpoint": "https://api.tokenfactory.nebius.com/v1/chat/completions",
+  "trials": [
+    {
+      "directory": "data/nebius-live-20261011",
+      "requested_model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "complete": false,
+      "metrics": {
+        "expected_matches": {
+          "numerator": 0,
+          "denominator": 11
+        },
+        "case_states": {
+          "scored": 1,
+          "not_executed": 10
+        },
+        "abstentions": 1
+      },
+      "cases_executed": [
+        {
+          "case_id": "marketing_after_commitment",
+          "expected_status": "possible_conflict",
+          "plan_id": "35bd1da8-6480-4366-9cc2-b55e74ac298c",
+          "payload_sha256": "8a54c767b8caae6051791d866a6a819b44c0f0aa5b8cfeaa27ec60e2497d8d91",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 231,
+            "completion_tokens": 711,
+            "total_tokens": 942
+          },
+          "actual_status": "cannot_check",
+          "matches_expected": false,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        }
+      ],
+      "not_executed": 10
+    },
+    {
+      "directory": "data/nebius-live-20261011-v2",
+      "requested_model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "complete": false,
+      "metrics": {
+        "expected_matches": {
+          "numerator": 2,
+          "denominator": 11
+        },
+        "case_states": {
+          "scored": 3,
+          "not_executed": 8
+        },
+        "abstentions": 0
+      },
+      "cases_executed": [
+        {
+          "case_id": "marketing_after_commitment",
+          "expected_status": "possible_conflict",
+          "plan_id": "7a995d8c-4154-4568-9140-a48f61c76cbd",
+          "payload_sha256": "f38f5cc2aece3a6f9cc0d86aa7180485db7042844f839266bc10ae103f877e14",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 361,
+            "completion_tokens": 1066,
+            "total_tokens": 1427
+          },
+          "actual_status": "possible_conflict",
+          "matches_expected": true,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        },
+        {
+          "case_id": "receipt_kept",
+          "expected_status": "no_conflict_observed",
+          "plan_id": "591a9417-550e-4a31-8611-33aaee06067f",
+          "payload_sha256": "80425c3f1b063f9b0aae34762cce92a83c21227323a2d9867c081ff244366e54",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 362,
+            "completion_tokens": 1225,
+            "total_tokens": 1587
+          },
+          "actual_status": "no_conflict_observed",
+          "matches_expected": true,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        },
+        {
+          "case_id": "unknown_content",
+          "expected_status": "cannot_check",
+          "plan_id": "d5b556bb-98f3-4522-8eac-519a48bd6c39",
+          "payload_sha256": "324854e8b6c3de64d5508c0a4e27d370ee493259e8f7dad34175307a1a5ea156",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 358,
+            "completion_tokens": 1005,
+            "total_tokens": 1363
+          },
+          "actual_status": "no_conflict_observed",
+          "matches_expected": false,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        }
+      ],
+      "not_executed": 8
+    },
+    {
+      "directory": "data/nebius-live-20261011-v3",
+      "requested_model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "complete": false,
+      "metrics": {
+        "expected_matches": {
+          "numerator": 2,
+          "denominator": 11
+        },
+        "case_states": {
+          "scored": 2,
+          "transport_failed": 1,
+          "not_executed": 8
+        },
+        "abstentions": 1
+      },
+      "cases_executed": [
+        {
+          "case_id": "marketing_after_commitment",
+          "expected_status": "possible_conflict",
+          "plan_id": "862c04a4-a0ff-436c-b867-cbe813ee4327",
+          "payload_sha256": "d2288152e209353c2d7d1f0d5fcac37562db0fd0ee36400b54ab58f5aa1ba1a6",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 407,
+            "completion_tokens": 1499,
+            "total_tokens": 1906
+          },
+          "actual_status": "possible_conflict",
+          "matches_expected": true,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        },
+        {
+          "case_id": "receipt_kept",
+          "expected_status": "no_conflict_observed",
+          "plan_id": "6daca70f-1a42-4b2e-ad17-25c94969ba0b",
+          "payload_sha256": "25fe4a2d230868fd6ec8a49854307fb1fbb4b6b94254bd2524a46fb9f6747801",
+          "plan_status": "consumed",
+          "outcome": "failed",
+          "usage": null,
+          "actual_status": null,
+          "matches_expected": false,
+          "error_code": "provider_incomplete_or_refused",
+          "state": "transport_failed"
+        },
+        {
+          "case_id": "unknown_content",
+          "expected_status": "cannot_check",
+          "plan_id": "d477571d-5159-4444-98f1-a7137b097a65",
+          "payload_sha256": "cc85eb2b529ac46dd23d3df158ba88c6e0467a38553d5e83ac6591d990981d8c",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 404,
+            "completion_tokens": 1322,
+            "total_tokens": 1726
+          },
+          "actual_status": "cannot_check",
+          "matches_expected": true,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        }
+      ],
+      "not_executed": 8
+    },
+    {
+      "directory": "data/nebius-live-20261011-v4",
+      "requested_model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "complete": false,
+      "metrics": {
+        "expected_matches": {
+          "numerator": 3,
+          "denominator": 11
+        },
+        "case_states": {
+          "scored": 3,
+          "not_executed": 8
+        },
+        "abstentions": 1
+      },
+      "cases_executed": [
+        {
+          "case_id": "marketing_after_commitment",
+          "expected_status": "possible_conflict",
+          "plan_id": "31dded34-c2f6-48b4-a0b4-4139ea9d5d81",
+          "payload_sha256": "65dfde8fcfc11e4a037f485fed0a7b48bcb06f43c1b8d1433941736ea0934469",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 407,
+            "completion_tokens": 1682,
+            "total_tokens": 2089
+          },
+          "actual_status": "possible_conflict",
+          "matches_expected": true,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        },
+        {
+          "case_id": "receipt_kept",
+          "expected_status": "no_conflict_observed",
+          "plan_id": "e7d57ab3-13a7-44f0-aa14-f94755e9f325",
+          "payload_sha256": "afa1073ee888da4ad3de8dd7ce06f0e4cff39ba2b3c301007f3661f63299c6ad",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 408,
+            "completion_tokens": 1610,
+            "total_tokens": 2018
+          },
+          "actual_status": "no_conflict_observed",
+          "matches_expected": true,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        },
+        {
+          "case_id": "unknown_content",
+          "expected_status": "cannot_check",
+          "plan_id": "56982535-500b-4d38-956f-ad96a4f32565",
+          "payload_sha256": "06ad7b460f8c34c894aee3c69c4e2ce13f4256a24371a0d4847ce23a14c37512",
+          "plan_status": "consumed",
+          "outcome": "succeeded",
+          "usage": {
+            "prompt_tokens": 404,
+            "completion_tokens": 1398,
+            "total_tokens": 1802
+          },
+          "actual_status": "cannot_check",
+          "matches_expected": true,
+          "error_code": null,
+          "state": "scored",
+          "rule_version": "comparison-0.1"
+        }
+      ],
+      "not_executed": 8
+    }
+  ],
+  "attempts": 10,
+  "known_total_tokens": 14860,
+  "attempts_with_missing_usage": 1,
+  "billed_cost": null,
+  "limitations": [
+    "Prompt tuned on these examples; not held-out accuracy.",
+    "Final version executed 3 of 11 development cases; 8 remain unexecuted.",
+    "One failed response has no retained usage; known tokens are not total billed usage.",
+    "Execution used ProviderTransport without a mock; provider identity not independently attested.",
+    "Tavily and interactive live UI not validated."
+  ]
+}

@@ -1,0 +1,25 @@
+# OpenShell provider profile: Nebius Token Factory (NVIDIA Nemotron) for the Traceback agent.
+# The real key stays in the OpenShell credential store; the sandbox sees only a placeholder that the
+# sandbox proxy replaces on the bound endpoint below, and nowhere else.
+id: nebius-token-factory
+display_name: Nebius Token Factory
+description: NVIDIA Nemotron chat completions on Nebius Token Factory
+category: inference
+inference_capable: true
+credentials:
+  - name: api_key
+    description: Nebius Token Factory API key
+    env_vars: [NEBIUS_API_KEY]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints:
+  - host: api.tokenfactory.nebius.com
+    port: 443
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+binaries: [/usr/local/bin/python3.14]

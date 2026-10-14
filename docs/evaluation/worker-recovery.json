@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-09-16T19:13:19.695713+00:00",
+  "mode": "synthetic_worker_process_crash_probe",
+  "script_sha256": "9b53e3cce9faa4c008c293058622ee216d2389a4b8e171234514901bfb0ac335",
+  "passed": true,
+  "real_provider_calls": 0,
+  "cases": [
+    {
+      "id": "before_claim",
+      "passed": true,
+      "job_status": "succeeded",
+      "job_error_code": null,
+      "plan_outcome": "succeeded",
+      "synthetic_started_calls": 1,
+      "expected_started_calls": 1,
+      "termination": "SIGKILL",
+      "owned_processes": 3
+    },
+    {
+      "id": "after_claim",
+      "passed": true,
+      "job_status": "failed",
+      "job_error_code": "dispatch_uncertain_or_failed",
+      "plan_outcome": "started",
+      "synthetic_started_calls": 1,
+      "expected_started_calls": 1,
+      "termination": "SIGKILL",
+      "owned_processes": 3
+    },
+    {
+      "id": "after_receipt",
+      "passed": true,
+      "job_status": "succeeded",
+      "job_error_code": null,
+      "plan_outcome": "succeeded",
+      "synthetic_started_calls": 1,
+      "expected_started_calls": 1,
+      "termination": "SIGKILL",
+      "owned_processes": 3
+    },
+    {
+      "id": "revoked_before_claim",
+      "passed": true,
+      "job_status": "cancelled",
+      "job_error_code": "plan_not_approved",
+      "plan_outcome": "not_started",
+      "synthetic_started_calls": 0,
+      "expected_started_calls": 0,
+      "termination": "normal",
+      "owned_processes": 2
+    },
+    {
+      "id": "concurrent_workers",
+      "passed": true,
+      "job_status": "succeeded",
+      "job_error_code": null,
+      "plan_outcome": "succeeded",
+      "synthetic_started_calls": 1,
+      "expected_started_calls": 1,
+      "termination": "normal",
+      "owned_processes": 3
+    }
+  ],
+  "lease_wait_simulated": true,
+  "limitations": [
+    "Fixed in-process provider, not a live cloud/network timeout test.",
+    "Lease expiry is advanced in the owned temporary database; real 90-second wait is not measured.",
+    "No machine power-loss, disk-failure or operating-system network-isolation claim."
+  ],
+  "temporary_database_deleted": true,
+  "status": "passed"
+}

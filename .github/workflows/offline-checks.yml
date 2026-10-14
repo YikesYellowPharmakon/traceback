@@ -1,0 +1,98 @@
+name: Offline application checks
+
+'on':
+  pull_request:
+  push:
+    branches: [main, master, 'codex/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TRACEBACK_CLOUD_ENABLED: '0'
+      TRACEBACK_PREVIEW: '0'
+      NEBIUS_API_KEY: ''
+      NEBIUS_MODEL: ''
+      TAVILY_API_KEY: ''
+      CI: 'true'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14.6'
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.13.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r backend/requirements.lock
+          npm --prefix frontend ci
+      - name: Check Python
+        run: |
+          .venv/bin/ruff check --config ruff.toml backend scripts
+          .venv/bin/python -m pytest -c backend/pyproject.toml backend/tests -q
+      - name: Verify generated contracts
+        run: |
+          .venv/bin/python scripts/export_contracts.py
+          npm --prefix frontend run generate:types
+          git diff --exit-code -- docs/openapi.json docs/case-archive.schema.json frontend/src/api-schema.d.ts
+      - name: Build frontend
+        run: npm --prefix frontend run build
+      - name: Verify declared licenses and browser notices
+        run: |
+          .venv/bin/python scripts/inventory_licenses.py --output "$RUNNER_TEMP/license-inventory.json" --browser-notices frontend/public/third-party-notices.txt
+          git diff --exit-code -- frontend/public/third-party-notices.txt
+          cmp frontend/public/third-party-notices.txt frontend/dist/third-party-notices.txt
+      - name: Install Chromium and system dependencies
+        working-directory: frontend
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Run isolated browser tests
+        # Deliberately fake parent configuration must not reach the test API server.
+        env:
+          TRACEBACK_CLOUD_ENABLED: '1'
+          TRACEBACK_PREVIEW: '1'
+          TRACEBACK_TRANSPORT: 'egress'
+          TRACEBACK_LOCAL_TOKEN_FILE: '/nonexistent/synthetic-only-token'
+          TRACEBACK_STATIC_DIR: '/nonexistent/synthetic-only-assets'
+          TRACEBACK_EGRESS_SECRET_FILE: '/nonexistent/synthetic-only-egress'
+          NEBIUS_API_KEY: 'synthetic-not-a-key'
+          NEBIUS_MODEL: 'nvidia/synthetic-test'
+          TAVILY_API_KEY: 'synthetic-not-a-key'
+        run: npm --prefix frontend run test:e2e
+      - name: Verify production assets and same-origin CSP
+        run: node scripts/smoke_static_ui.mjs --review
+      - name: Verify development proxy session recovery
+        run: node scripts/smoke_dev_access.mjs
+      - name: Exercise offline workflow
+        run: .venv/bin/python scripts/offline_walkthrough.py
+      - name: Evaluate fixed synthetic candidates
+        run: .venv/bin/python scripts/evaluate_offline.py --output "$RUNNER_TEMP/offline-report.json"
+      - name: Preserve evaluation, including failed cases
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: offline-evaluation
+          path: |
+            ${{ runner.temp }}/offline-report.json
+            ${{ runner.temp }}/license-inventory.json
+          if-no-files-found: warn
+          retention-days: 14

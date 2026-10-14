@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-16T13:06:13.093924+00:00",
+  "mode": "macos_offline_network_experiment",
+  "platform": {
+    "system": "Darwin",
+    "macos": "15.3",
+    "architecture": "arm64",
+    "python": "3.14.6"
+  },
+  "profile_sha256": "8ca9584c82cc92d37b26c85d8d177ab55ee6bfd54d99ad92be9a8374a52b5654",
+  "runner_sha256": "88c4357f65b4bd7b5066f1ddaaf4419ee80a3d762387b04d6908b9744a380f52",
+  "passed": true,
+  "full_t10_verified": false,
+  "cases": [
+    {
+      "id": "tcp_ipv4",
+      "passed": true,
+      "control": {
+        "status": "sent"
+      },
+      "control_marker_received": true,
+      "restricted": {
+        "status": "os_error",
+        "errno": 1,
+        "error_type": "PermissionError"
+      }
+    },
+    {
+      "id": "tcp_ipv6",
+      "passed": true,
+      "control": {
+        "status": "sent"
+      },
+      "control_marker_received": true,
+      "restricted": {
+        "status": "os_error",
+        "errno": 1,
+        "error_type": "PermissionError"
+      }
+    },
+    {
+      "id": "udp_ipv4",
+      "passed": true,
+      "control": {
+        "status": "sent"
+      },
+      "control_marker_received": true,
+      "restricted": {
+        "status": "os_error",
+        "errno": 1,
+        "error_type": "PermissionError"
+      }
+    },
+    {
+      "id": "udp_ipv6",
+      "passed": true,
+      "control": {
+        "status": "sent"
+      },
+      "control_marker_received": true,
+      "restricted": {
+        "status": "os_error",
+        "errno": 1,
+        "error_type": "PermissionError"
+      }
+    },
+    {
+      "id": "tcp_ipv4_descendant",
+      "passed": true,
+      "control": {
+        "status": "sent"
+      },
+      "control_marker_received": true,
+      "restricted": {
+        "status": "os_error",
+        "errno": 1,
+        "error_type": "PermissionError"
+      }
+    },
+    {
+      "id": "reserved_external_tcp",
+      "restricted": {
+        "status": "os_error",
+        "errno": 1,
+        "error_type": "PermissionError"
+      },
+      "passed": true
+    },
+    {
+      "id": "offline_workflow_under_os_policy",
+      "actual": {
+        "mode": "offline_synthetic_provider_stub",
+        "real_cloud_calls": 0,
+        "mock_dispatches": 2,
+        "without_user_assumptions": "cannot_check",
+        "with_user_assumptions": "possible_conflict",
+        "worker": "succeeded",
+        "draft": "exported_not_sent",
+        "revoked_job": "cancelled",
+        "model_quality_evaluated": false,
+        "database": "temporary_deleted_on_exit"
+      },
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Only these launched processes use the policy; ordinary API/UI/worker launches are unchanged.",
+    "sandbox-exec is deprecated; this experiment is not a supported production delivery.",
+    "The policy permits filesystem access and does not separate the raw database from an egress service.",
+    "No cloud allowlist, DNS/IPC bypass audit, Linux containers or real provider call was tested.",
+    "A reserved external address is probed; live Internet reachability is not measured."
+  ],
+  "status": "passed",
+  "checks": {
+    "numerator": 7,
+    "denominator": 7
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "company": "Example Shop",
+  "account_ref": "synthetic-account",
+  "stop_scope": ["Marketing emails"],
+  "preserve_scope": ["Account access", "Order receipts", "Security notices"],
+  "allowed_sources": ["manual_import"]
+}

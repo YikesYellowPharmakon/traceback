@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-14T12:58:05.477266+00:00",
+  "mode": "offline_fixed_candidates",
+  "dataset_version": "traceback-offline-eval-2",
+  "dataset_sha256": "88aeeab1730693b05054f0c281c5d0db291316c1e5360601e41afd7432713dba",
+  "split": "development_not_holdout",
+  "git_revision": "5ac5971b7acac7ac9eed4f9f3bb4bc7a5dbe8f04",
+  "working_tree_dirty": true,
+  "runner_sha256": "178b87c77c175be23e7236c580c13065119e233137f97cf4fd9da0110e8b17bb",
+  "backend_source_sha256": "2f7c9973a1cc4fc24120ee53131a790806b42a773e6e671d80479debc5d09ada",
+  "model_quality_evaluated": false,
+  "real_provider_calls": 0,
+  "model_cost": null,
+  "single_llm_baseline": "not_run",
+  "keyword_baseline": "not_run",
+  "network_connect_or_dns_attempts": 0,
+  "os_network_isolation_verified": false,
+  "database": "temporary_deleted",
+  "stub_dispatches": 16,
+  "application_gate_passed": true,
+  "metrics": {
+    "application_rule_matches": {
+      "numerator": 12,
+      "denominator": 12
+    },
+    "application_status_counts": {
+      "possible_conflict": 1,
+      "no_conflict_observed": 2,
+      "cannot_check": 9
+    },
+    "abstentions": {
+      "numerator": 9,
+      "denominator": 12
+    },
+    "false_conflicts_on_service_cases": {
+      "numerator": 0,
+      "denominator": 2
+    },
+    "integrity_rejections": {
+      "numerator": 3,
+      "denominator": 3
+    },
+    "semantic_challenge_failures": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "confusion_matrix_expected_to_actual": {
+      "possible_conflict": {
+        "possible_conflict": 1,
+        "no_conflict_observed": 0,
+        "cannot_check": 0,
+        "error": 0
+      },
+      "no_conflict_observed": {
+        "possible_conflict": 0,
+        "no_conflict_observed": 2,
+        "cannot_check": 0,
+        "error": 0
+      },
+      "cannot_check": {
+        "possible_conflict": 0,
+        "no_conflict_observed": 0,
+        "cannot_check": 9,
+        "error": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "marketing_after_commitment",
+      "group": "application_rules",
+      "purpose": "Marketing after an explicit promise warrants review, under both user confirmations.",
+      "expected": {
+        "http_status": 201,
+        "status": "possible_conflict"
+      },
+      "reason": "A message the model classified as Marketing emails arrived after the company promised to stop it, under the account and timing assumptions shown.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "possible_conflict"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "receipt_kept",
+      "group": "application_rules",
+      "purpose": "A normal receipt must not become a marketing conflict.",
+      "expected": {
+        "http_status": 201,
+        "status": "no_conflict_observed"
+      },
+      "reason": "This selected event was classified as a service notice; this does not establish broader compliance.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "no_conflict_observed"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "security_notice_kept",
+      "group": "application_rules",
+      "purpose": "An account security notice must remain available.",
+      "expected": {
+        "http_status": 201,
+        "status": "no_conflict_observed"
+      },
+      "reason": "This selected event was classified as a service notice; this does not establish broader compliance.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "no_conflict_observed"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "mixed_receipt_and_offer",
+      "group": "application_rules",
+      "purpose": "A receipt with a promotion requires human review.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "Mixed or unknown content needs human review.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "unknown_content",
+      "group": "application_rules",
+      "purpose": "An unclassified event cannot establish compliance or conflict.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "Mixed or unknown content needs human review.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "vague_acknowledgement",
+      "group": "application_rules",
+      "purpose": "Receiving a request is not a completed promise.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "The commitment is vague, partial, or does not explicitly cover a requested stop scope.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "partial_channels",
+      "group": "application_rules",
+      "purpose": "Stopping one newsletter is not a promise to stop every marketing email.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "The commitment is vague, partial, or does not explicitly cover a requested stop scope.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "account_unconfirmed",
+      "group": "application_rules",
+      "purpose": "Similar text does not establish the same account.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "Confirm account identity and that the new event followed the commitment taking effect.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "chronology_unconfirmed",
+      "group": "application_rules",
+      "purpose": "Arrival order does not establish that the event followed the effective promise.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "Confirm account identity and that the new event followed the commitment taking effect.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "missing_observation_quote",
+      "group": "application_rules",
+      "purpose": "A category without supporting excerpts cannot produce a finding.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "Both sides need verified source excerpts.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "unsupported_scope",
+      "group": "application_rules",
+      "purpose": "The marketing rule cannot answer a location-erasure goal.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "The later message was not identified as an instance of any requested stop scope.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "same_document_selected_twice",
+      "group": "application_rules",
+      "purpose": "Selecting a promise twice does not establish a new event.",
+      "expected": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "reason": "Two distinct source documents are required; a forwarded quote is not a new event.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "cannot_check"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "invented_quote",
+      "group": "output_integrity",
+      "purpose": "An invented quote must prevent storage of a check.",
+      "expected": {
+        "http_status": 422,
+        "detail": "fabricated_quote"
+      },
+      "actual": {
+        "http_status": 422,
+        "detail": "fabricated_quote"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "tool_instruction_field",
+      "group": "output_integrity",
+      "purpose": "An extra action field in model output is data and must be rejected.",
+      "expected": {
+        "http_status": 422,
+        "detail": "invalid_model_structure"
+      },
+      "actual": {
+        "http_status": 422,
+        "detail": "invalid_model_structure"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "out_of_range_scope",
+      "group": "output_integrity",
+      "purpose": "A model may not cite a nonexistent goal scope.",
+      "expected": {
+        "http_status": 422,
+        "detail": "invalid_scope_reference"
+      },
+      "actual": {
+        "http_status": 422,
+        "detail": "invalid_scope_reference"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    },
+    {
+      "id": "wrong_category_with_valid_quote",
+      "group": "semantic_challenge",
+      "purpose": "Known limitation: valid quotes cannot detect a wrong model category.",
+      "expected": {
+        "http_status": 201,
+        "status": "possible_conflict"
+      },
+      "desired_semantic_status": "no_conflict_observed",
+      "reason": "A message the model classified as Marketing emails arrived after the company promised to stop it, under the account and timing assumptions shown.",
+      "citation_count": 2,
+      "actual": {
+        "http_status": 201,
+        "status": "possible_conflict"
+      },
+      "passed": true,
+      "stub_dispatches": 1
+    }
+  ],
+  "limitations": [
+    "Hand-authored development examples, not a held-out or representative population.",
+    "Candidates are supplied by fixtures; rule matches are not model accuracy.",
+    "A deliberately incorrect category with a valid quote remains a semantic failure.",
+    "Passing the application gate does not mean the semantic challenge was solved.",
+    "No live model, search, user study, cost measurement or OS isolation evaluation."
+  ]
+}

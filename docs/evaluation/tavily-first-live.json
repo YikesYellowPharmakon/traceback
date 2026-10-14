@@ -1,0 +1,31 @@
+{
+  "outcome": "succeeded",
+  "error_code": null,
+  "usage": {},
+  "results": [
+    {
+      "title": "Privacy Policy - Nebius AI Cloud",
+      "url": "https://docs.nebius.com/legal/privacy"
+    },
+    {
+      "title": "Report an abuse",
+      "url": "https://nebius.com/report-abuse"
+    },
+    {
+      "title": "Legal Quick Guide - Nebius Token Factory documentation",
+      "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+    }
+  ],
+  "date": "2026-10-11",
+  "query": "Nebius official privacy contact",
+  "endpoint": "https://api.tavily.com/search",
+  "attempts": 1,
+  "personal_data_sent": false,
+  "contact_approved": false,
+  "billed_cost": null,
+  "limitations": [
+    "Results are unreviewed candidates, not an approved recipient.",
+    "No credit usage was retained in the response; billed cost is unknown.",
+    "Browser runtime has not been switched to live dispatch."
+  ]
+}

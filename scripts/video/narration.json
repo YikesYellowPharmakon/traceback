@@ -1,0 +1,17 @@
+{
+  "voice": "Samantha",
+  "scenes": [
+    {"id": "title", "text": "Traceback. Your privacy agent keeps watching, and you approve what leaves."},
+    {"id": "problem", "text": "You asked a shop to stop the marketing. They replied: done. Three weeks later, a sale email arrives. Nobody notices, because nobody is keeping track."},
+    {"id": "start", "text": "Traceback is a private agent that runs in the background. I name the company, keep my receipts and security notices, stop the marketing, and start the agent."},
+    {"id": "permission", "text": "The agent only works under a permission I grant: which calls it may make, to whom, and how many per day. I can revoke it at any time."},
+    {"id": "working", "text": "As mail arrives, NVIDIA Nemotron on Nebius Token Factory reads each message against my own categories. It remembers the company's promise, word for word. The receipt is kept. The sale email contradicts the promise, so it is flagged, quoting both emails."},
+    {"id": "contact", "text": "Then it searches the web with only the company name, and Nemotron picks the official privacy page. I confirm it. The agent never guesses a recipient."},
+    {"id": "draft", "text": "Nemotron writes the follow-up. The recipient and the evidence excerpts are added by code, not by the model. I approve and export it. Nothing is ever sent automatically."},
+    {"id": "case", "text": "The case keeps a full timeline, and memory shows everything the agent remembers. I can edit or forget any of it."},
+    {"id": "ledger", "text": "Every call is recorded: the exact payload, a fingerprint, and who approved it, me or my permission."},
+    {"id": "openshell", "text": "And the agent itself is sandboxed with NVIDIA OpenShell. It can make exactly two kinds of request. The keys never enter the sandbox. When I try to send case data anywhere else, OpenShell blocks it and logs it."},
+    {"id": "eval", "text": "On a sealed held-out set, Traceback scored eighteen out of twenty, with zero false accusations. A single direct model call made two. Each decision costs about a tenth of a cent."},
+    {"id": "end", "text": "Traceback. Built with NVIDIA Nemotron on Nebius. Your privacy agent keeps watching."}
+  ]
+}

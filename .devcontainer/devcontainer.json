@@ -1,0 +1,13 @@
+{
+  "name": "Traceback test build",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14",
+  "features": { "ghcr.io/devcontainers/features/node:1": { "version": "24" } },
+  "secrets": {
+    "NEBIUS_API_KEY": { "description": "Nebius Token Factory API key (judges: see the private testing instructions)." },
+    "TAVILY_API_KEY": { "description": "Tavily API key for the official-contact search." }
+  },
+  "postCreateCommand": "python -m pip install -r backend/requirements.lock && npm --prefix frontend ci && npm --prefix frontend run build",
+  "postStartCommand": "sh deploy/codespaces/start.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "Traceback", "onAutoForward": "openBrowser" } }
+}

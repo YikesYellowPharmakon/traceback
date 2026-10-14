@@ -1,0 +1,1604 @@
+{
+  "format": "traceback-declared-licenses-1",
+  "generated_at": "2026-09-17T18:07:22.507706+00:00",
+  "source_hashes": {
+    "backend/requirements.lock": "834da12a09867a21fa0871509fa2e3ce6f53011bb63aee7ae51545fe89802008",
+    "frontend/package-lock.json": "0593dd37fbdab4c813c42bf09ab82ca7753e6bea1bdf20b700000861e9fb85ab"
+  },
+  "network_requests": 0,
+  "packages": [
+    {
+      "ecosystem": "PyPI",
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "annotated_doc-0.0.5.dist-info/licenses/LICENSE",
+          "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+        }
+      ],
+      "installed_version": "0.0.5"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "annotated_types-0.8.0.dist-info/licenses/LICENSE",
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+        }
+      ],
+      "installed_version": "0.8.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "anyio",
+      "version": "4.15.1",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "anyio-4.15.1.dist-info/licenses/LICENSE",
+          "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+        }
+      ],
+      "installed_version": "4.15.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "certifi",
+      "version": "2026.7.22",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "installed_distribution_legacy_license",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "certifi-2026.7.22.dist-info/licenses/LICENSE",
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+        }
+      ],
+      "installed_version": "2026.7.22"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "click",
+      "version": "8.5.0",
+      "declared_license": "BSD-3-Clause",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "click-8.5.0.dist-info/licenses/LICENSE.txt",
+          "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+        }
+      ],
+      "installed_version": "8.5.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi",
+      "version": "0.141.1",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "fastapi-0.141.1.dist-info/licenses/LICENSE",
+          "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+        }
+      ],
+      "installed_version": "0.141.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "h11",
+      "version": "0.16.0",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_legacy_license",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+        }
+      ],
+      "installed_version": "0.16.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "declared_license": "BSD-3-Clause",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+          "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
+        }
+      ],
+      "installed_version": "1.0.9"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "httpx",
+      "version": "0.28.1",
+      "declared_license": "BSD-3-Clause",
+      "metadata_source": "installed_distribution_legacy_license",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "httpx-0.28.1.dist-info/licenses/LICENSE.md",
+          "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+        }
+      ],
+      "installed_version": "0.28.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "idna",
+      "version": "3.19",
+      "declared_license": "BSD-3-Clause",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "idna-3.19.dist-info/licenses/LICENSE.md",
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+        }
+      ],
+      "installed_version": "3.19"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "iniconfig-2.3.0.dist-info/licenses/LICENSE",
+          "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4"
+        }
+      ],
+      "installed_version": "2.3.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "packaging",
+      "version": "26.3",
+      "declared_license": "Apache-2.0 OR BSD-2-Clause",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "packaging-26.3.dist-info/licenses/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "path": "packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "packaging-26.3.dist-info/licenses/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ],
+      "installed_version": "26.3"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pluggy",
+      "version": "1.6.0",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_legacy_license",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "pluggy-1.6.0.dist-info/licenses/LICENSE",
+          "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606"
+        }
+      ],
+      "installed_version": "1.6.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydantic",
+      "version": "2.13.5",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "pydantic-2.13.5.dist-info/licenses/LICENSE",
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+        }
+      ],
+      "installed_version": "2.13.5"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydantic-core",
+      "version": "2.46.5",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "pydantic_core-2.46.5.dist-info/licenses/LICENSE",
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+        }
+      ],
+      "installed_version": "2.46.5"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pygments",
+      "version": "2.21.0",
+      "declared_license": "BSD-2-Clause",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "pygments-2.21.0.dist-info/licenses/LICENSE",
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+        }
+      ],
+      "installed_version": "2.21.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pytest",
+      "version": "9.1.1",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "pytest-9.1.1.dist-info/licenses/LICENSE",
+          "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+        }
+      ],
+      "installed_version": "9.1.1"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ruff",
+      "version": "0.16.7",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "ruff-0.16.7.dist-info/licenses/LICENSE",
+          "sha256": "2597d854122b77ddc71971564ca2350a37608575ce324adc5650a2b2051c8f18"
+        }
+      ],
+      "installed_version": "0.16.7"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "starlette",
+      "version": "1.6.0",
+      "declared_license": "BSD-3-Clause",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "starlette-1.6.0.dist-info/licenses/LICENSE.md",
+          "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+        }
+      ],
+      "installed_version": "1.6.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "declared_license": "PSF-2.0",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "installed_version": "4.16.0"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "declared_license": "MIT",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "typing_inspection-0.4.4.dist-info/licenses/LICENSE",
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+        }
+      ],
+      "installed_version": "0.4.4"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "uvicorn",
+      "version": "0.53.0",
+      "declared_license": "BSD-3-Clause",
+      "metadata_source": "installed_distribution_license_expression",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "uvicorn-0.53.0.dist-info/licenses/LICENSE.md",
+          "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+        }
+      ],
+      "installed_version": "0.53.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/code-frame",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "7.29.7"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "7.29.7"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@oxc-project/types",
+      "version": "0.149.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "0.149.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@playwright/test",
+      "version": "1.63.0",
+      "declared_license": "Apache-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.63.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@redocly/ajv",
+      "version": "8.11.2",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "8.11.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@redocly/config",
+      "version": "0.22.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "92bb818822d131f7c4987ee5c4191eb3d73ea831b1f40904ea4f028b3cde1d64"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "0.22.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@redocly/openapi-core",
+      "version": "1.34.20",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.34.20"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.2.8"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.0.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "version": "19.3.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "19.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "19.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "agent-base",
+      "version": "7.1.4",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "7.1.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ansi-colors",
+      "version": "4.1.3",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "94e1923e52409cfd50e97988d9772c0de15f65700097e3227fec367a39e82b94"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "4.1.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "argparse",
+      "version": "2.0.1",
+      "declared_license": "Python-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "de4d1f2d2ad5ad0cfd1657a106476b31cb5db5ef9d1ff842b237c0c81f0c8a23"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "2.0.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "a1bd5deadb6a06dd74efa852c1b8b23f63b67f2214fbe9c8bd591da51da69268"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.0.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "brace-expansion",
+      "version": "2.1.4",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "68f12f6e2c33688699249c01d8f9623c534da20aa71989c57b061b7bc1676d14"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "2.1.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "change-case",
+      "version": "5.4.4",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "5.4.4"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "colorette",
+      "version": "1.4.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "f101c761d255d0dddc77dd8a9327733b03d381798ec54a1bb718367207b48a8e"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.4.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "csstype",
+      "version": "3.2.3",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "3.2.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "debug",
+      "version": "4.4.3",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "4.4.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "declared_license": "Apache-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "2.1.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "3.1.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fdir",
+      "version": "6.5.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "6.5.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "7.0.6"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "index-to-position",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.2.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "js-levenshtein",
+      "version": "1.1.6",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "0f57363c43caf754cf943327878c910ce1386c82c029462cf7274c4a50b5961f"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.1.6"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "4.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "js-yaml",
+      "version": "4.3.2",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "a07bc24468b9654ce76a547d47a2db282d07733b715db4c73a98bd63961f9550"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "4.3.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.33.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.33.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "declared_license": "MPL-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "not_installed",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "minimatch",
+      "version": "5.1.9",
+      "declared_license": "ISC",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "d11323827fa4edeaafc437cc5b91b6971b335f0127efeeb42bf5122fe8657e8f"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "5.1.9"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ms",
+      "version": "2.1.3",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "license.md",
+          "sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "2.1.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nanoid",
+      "version": "3.3.19",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "3.3.19"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "openapi-typescript",
+      "version": "7.13.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "ed4b2c8f3a9aad2bd9fb8088d3e2a142116a13627c7223c28315c65e3ab9bd41"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "7.13.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "parse-json",
+      "version": "8.3.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "8.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "declared_license": "ISC",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.1.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "4.0.7"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "playwright",
+      "version": "1.63.0",
+      "declared_license": "Apache-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.63.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "playwright-core",
+      "version": "1.63.0",
+      "declared_license": "Apache-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.63.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pluralize",
+      "version": "8.0.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "8.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss",
+      "version": "8.5.28",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "8.5.28"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "19.3.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": false,
+      "installed_version": "19.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "version": "19.3.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": false,
+      "installed_version": "19.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "license",
+          "sha256": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "2.0.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rolldown",
+      "version": "1.2.8",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.2.8"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": false,
+      "installed_version": "0.28.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "source-map-js",
+      "version": "1.2.1",
+      "declared_license": "BSD-3-Clause",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.2.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "supports-color",
+      "version": "10.2.2",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "10.2.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "0.2.17"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "type-fest",
+      "version": "4.41.0",
+      "declared_license": "(MIT OR CC0-1.0)",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "license-cc0",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        },
+        {
+          "path": "license-mit",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "4.41.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript",
+      "version": "5.9.3",
+      "declared_license": "Apache-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "5.9.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "uri-js-replace",
+      "version": "1.0.1",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "1.0.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite",
+      "version": "8.3.0",
+      "declared_license": "MIT",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "387dd7baa307083401a27c58c362c30832f5ba1dba84f10cc22c33401523f45c"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "8.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "yaml-ast-parser",
+      "version": "0.0.43",
+      "declared_license": "Apache-2.0",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "license.txt",
+          "sha256": "bf602897f63ff2706e3059fd60321ab5273a691833c98820433ef1d18abed6a2"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "0.0.43"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "yargs-parser",
+      "version": "21.1.1",
+      "declared_license": "ISC",
+      "metadata_source": "npm_lockfile",
+      "installed_state": "matches_lock",
+      "notice_files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "365496ca1f56da40b23c9815fc40fa9005847b2f8f8fd1c1a4929ef25ec8cd1d"
+        }
+      ],
+      "lock_license_conflict": false,
+      "development_only": true,
+      "installed_version": "21.1.1"
+    }
+  ],
+  "fonts": [
+    {
+      "component": "space-grotesk",
+      "declared_license": "SIL Open Font License 1.1",
+      "notice_files": [
+        {
+          "path": "OFL.txt",
+          "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72"
+        }
+      ]
+    },
+    {
+      "component": "space-mono",
+      "declared_license": "SIL Open Font License 1.1",
+      "notice_files": [
+        {
+          "path": "OFL.txt",
+          "sha256": "8e4ee42b2553e1e01504e61cb0d46d148cd8c9e5eacaa3622a7df2d4f2955b9f"
+        }
+      ]
+    }
+  ],
+  "browser_notices_ready": true,
+  "browser_missing_notices": [],
+  "unknown_license_count": 0,
+  "limitations": [
+    "Declarations are metadata, not a compatibility or legal compliance determination.",
+    "Optional platform dependencies may be absent locally; lock declarations do not verify installed code.",
+    "Notice file discovery is not a recursive audit of bundled or vendored code.",
+    "Browser notice artifact includes installed npm runtime dependencies and two supplied fonts only.",
+    "No OS packages, containers, model weights, installed browser binary or hosted service terms."
+  ]
+}

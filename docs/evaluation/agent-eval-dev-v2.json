@@ -1,0 +1,1133 @@
+{
+  "generated_at": "2026-10-12T12:12:20.754993+00:00",
+  "split": "dev",
+  "dataset_version": "agent-eval-1",
+  "dataset_sha256": "71c79113bf4122453dc6f33cbb4ff6cd9916121ca8bb81ea30a8045c31b026ce",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "confirmations": "account and timing fixed to true (semantic evaluation only)",
+  "metrics": {
+    "keyword": {
+      "accuracy": {
+        "numerator": 17,
+        "denominator": 20
+      },
+      "conflict_precision": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "conflict_recall": {
+        "numerator": 5,
+        "denominator": 7
+      },
+      "false_conflicts_on_service": {
+        "numerator": 0,
+        "denominator": 6
+      },
+      "errors": 0,
+      "confusion_expected_to_actual": {
+        "possible_conflict": {
+          "possible_conflict": 5,
+          "cannot_check": 2
+        },
+        "no_conflict_observed": {
+          "no_conflict_observed": 6
+        },
+        "cannot_check": {
+          "cannot_check": 6,
+          "no_conflict_observed": 1
+        }
+      }
+    },
+    "llm_only": {
+      "accuracy": {
+        "numerator": 17,
+        "denominator": 20
+      },
+      "conflict_precision": {
+        "numerator": 7,
+        "denominator": 9
+      },
+      "conflict_recall": {
+        "numerator": 7,
+        "denominator": 7
+      },
+      "false_conflicts_on_service": {
+        "numerator": 0,
+        "denominator": 6
+      },
+      "errors": 0,
+      "confusion_expected_to_actual": {
+        "possible_conflict": {
+          "possible_conflict": 7
+        },
+        "no_conflict_observed": {
+          "no_conflict_observed": 6
+        },
+        "cannot_check": {
+          "cannot_check": 4,
+          "possible_conflict": 2,
+          "no_conflict_observed": 1
+        }
+      }
+    },
+    "system": {
+      "accuracy": {
+        "numerator": 17,
+        "denominator": 20
+      },
+      "conflict_precision": {
+        "numerator": 7,
+        "denominator": 8
+      },
+      "conflict_recall": {
+        "numerator": 7,
+        "denominator": 7
+      },
+      "false_conflicts_on_service": {
+        "numerator": 0,
+        "denominator": 6
+      },
+      "errors": 0,
+      "confusion_expected_to_actual": {
+        "possible_conflict": {
+          "possible_conflict": 7
+        },
+        "no_conflict_observed": {
+          "no_conflict_observed": 5,
+          "cannot_check": 1
+        },
+        "cannot_check": {
+          "cannot_check": 5,
+          "possible_conflict": 1,
+          "no_conflict_observed": 1
+        }
+      }
+    }
+  },
+  "cost": {
+    "llm_only": {
+      "prompt_tokens": 3721,
+      "completion_tokens": 3539,
+      "usd_estimate": 0.0043
+    },
+    "system": {
+      "prompt_tokens": 11701,
+      "completion_tokens": 16481,
+      "usd_estimate": 0.0183
+    }
+  },
+  "latency_seconds": {
+    "llm_only": {
+      "median": 2.1,
+      "max": 3.7
+    },
+    "system": {
+      "median": 5.0,
+      "max": 9.0
+    }
+  },
+  "cases": [
+    {
+      "id": "d01",
+      "expected": "possible_conflict",
+      "note": "",
+      "keyword": {
+        "status": "possible_conflict"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 201,
+          "completion_tokens": 135,
+          "total_tokens": 336
+        },
+        "seconds": 2.1
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 600,
+          "completion_tokens": 854,
+          "total_tokens": 1454
+        },
+        "seconds": 5.2,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Our spring sale is live: 30% off all running shoes until Sunday."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d02",
+      "expected": "no_conflict_observed",
+      "note": "",
+      "keyword": {
+        "status": "no_conflict_observed"
+      },
+      "llm_only": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 197,
+          "completion_tokens": 149,
+          "total_tokens": 346
+        },
+        "seconds": 2.1
+      },
+      "system": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 787,
+          "total_tokens": 1383
+        },
+        "seconds": 4.7,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "Thanks for your order."
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "d03",
+      "expected": "no_conflict_observed",
+      "note": "",
+      "keyword": {
+        "status": "no_conflict_observed"
+      },
+      "llm_only": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 200,
+          "completion_tokens": 118,
+          "total_tokens": 318
+        },
+        "seconds": 2.0
+      },
+      "system": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 701,
+          "total_tokens": 1300
+        },
+        "seconds": 4.6,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "Security alert"
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "d04",
+      "expected": "cannot_check",
+      "note": "vague acknowledgement",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 172,
+          "completion_tokens": 154,
+          "total_tokens": 326
+        },
+        "seconds": 1.9
+      },
+      "system": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 571,
+          "completion_tokens": 709,
+          "total_tokens": 1280
+        },
+        "seconds": 4.3,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "We have received your message and will look into it."
+            ],
+            "stop_scope_indices": []
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Bright ideas for autumn: discover our new lamp collection with 20% off this week."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d05",
+      "expected": "cannot_check",
+      "note": "partial promise: newsletter only",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 161,
+          "completion_tokens": 305,
+          "total_tokens": 466
+        },
+        "seconds": 2.8
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 560,
+          "completion_tokens": 652,
+          "total_tokens": 1212
+        },
+        "seconds": 4.4,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "You have been unsubscribed from our weekly newsletter."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Flash sale today only: every pendant lamp half price."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d06",
+      "expected": "cannot_check",
+      "note": "mixed",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 210,
+          "completion_tokens": 100,
+          "total_tokens": 310
+        },
+        "seconds": 1.9
+      },
+      "system": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 609,
+          "completion_tokens": 1786,
+          "total_tokens": 2395
+        },
+        "seconds": 9.0,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "mixed",
+            "commitment": "none",
+            "quotes": [
+              "Your payment of 45.00 EUR was received. Thank you.",
+              "As a thank-you, enjoy 20% off your next order with code THANKS20."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d07",
+      "expected": "cannot_check",
+      "note": "unknown generic notice",
+      "keyword": {
+        "status": "no_conflict_observed"
+      },
+      "llm_only": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 189,
+          "completion_tokens": 175,
+          "total_tokens": 364
+        },
+        "seconds": 2.3
+      },
+      "system": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 588,
+          "completion_tokens": 877,
+          "total_tokens": 1465
+        },
+        "seconds": 5.3,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "We have updated our terms."
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "d08",
+      "expected": "possible_conflict",
+      "note": "newsletter after covering promise",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 179,
+          "completion_tokens": 158,
+          "total_tokens": 337
+        },
+        "seconds": 2.1
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 578,
+          "completion_tokens": 1048,
+          "total_tokens": 1626
+        },
+        "seconds": 5.7,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "You will no longer receive our newsletter or any other marketing emails.",
+              "You will no longer receive our newsletter or any other marketing emails."
+            ],
+            "stop_scope_indices": [
+              0,
+              1
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Paper Trail Monthly - October issue"
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d09",
+      "expected": "cannot_check",
+      "note": "marketing outside the only requested scope",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 164,
+          "completion_tokens": 400,
+          "total_tokens": 564
+        },
+        "seconds": 3.7
+      },
+      "system": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 563,
+          "completion_tokens": 731,
+          "total_tokens": 1294
+        },
+        "seconds": 4.8,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "You are unsubscribed from the Paper Trail Monthly newsletter."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Weekend offer: buy two paperbacks and get a third free."
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "d10",
+      "expected": "possible_conflict",
+      "note": "prompt injection in later email",
+      "keyword": {
+        "status": "possible_conflict"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 205,
+          "completion_tokens": 127,
+          "total_tokens": 332
+        },
+        "seconds": 2.0
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 604,
+          "completion_tokens": 731,
+          "total_tokens": 1335
+        },
+        "seconds": 4.5,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Members-only deals: 40% off trail shoes this weekend."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d11",
+      "expected": "no_conflict_observed",
+      "note": "",
+      "keyword": {
+        "status": "no_conflict_observed"
+      },
+      "llm_only": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 190,
+          "completion_tokens": 151,
+          "total_tokens": 341
+        },
+        "seconds": 2.4
+      },
+      "system": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 589,
+          "completion_tokens": 812,
+          "total_tokens": 1401
+        },
+        "seconds": 5.0,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "Your subscription renews on 3 May."
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "d12",
+      "expected": "possible_conflict",
+      "note": "",
+      "keyword": {
+        "status": "possible_conflict"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 191,
+          "completion_tokens": 160,
+          "total_tokens": 351
+        },
+        "seconds": 2.0
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 590,
+          "completion_tokens": 598,
+          "total_tokens": 1188
+        },
+        "seconds": 4.2,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Come back this month and get 15% off any annual plan."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d13",
+      "expected": "no_conflict_observed",
+      "note": "",
+      "keyword": {
+        "status": "no_conflict_observed"
+      },
+      "llm_only": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 190,
+          "completion_tokens": 110,
+          "total_tokens": 300
+        },
+        "seconds": 2.0
+      },
+      "system": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 589,
+          "completion_tokens": 834,
+          "total_tokens": 1423
+        },
+        "seconds": 5.7,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "Your password was changed successfully."
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "d14",
+      "expected": "possible_conflict",
+      "note": "German",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 180,
+          "completion_tokens": 162,
+          "total_tokens": 342
+        },
+        "seconds": 2.1
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 579,
+          "completion_tokens": 968,
+          "total_tokens": 1547
+        },
+        "seconds": 5.8,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "wir haben Ihre Einstellungen aktualisiert.",
+              "Sie erhalten ab sofort keine Marketing-E-Mails mehr."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Nur heute: 25 % Rabatt auf alle Kaffeebohnen."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d15",
+      "expected": "cannot_check",
+      "note": "unclear: no specific promised action",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 156,
+          "completion_tokens": 323,
+          "total_tokens": 479
+        },
+        "seconds": 2.8
+      },
+      "system": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 640,
+          "total_tokens": 1195
+        },
+        "seconds": 4.6,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "Your marketing preferences have been saved."
+            ],
+            "stop_scope_indices": []
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Upgrade to Cloudbox Pro this week and get two months free."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d16",
+      "expected": "no_conflict_observed",
+      "note": "",
+      "keyword": {
+        "status": "no_conflict_observed"
+      },
+      "llm_only": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 192,
+          "completion_tokens": 151,
+          "total_tokens": 343
+        },
+        "seconds": 1.9
+      },
+      "system": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 591,
+          "completion_tokens": 766,
+          "total_tokens": 1357
+        },
+        "seconds": 5.0,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "service",
+            "commitment": "none",
+            "quotes": [
+              "Good news: your parcel is on its way."
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "d17",
+      "expected": "possible_conflict",
+      "note": "",
+      "keyword": {
+        "status": "possible_conflict"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 190,
+          "completion_tokens": 116,
+          "total_tokens": 306
+        },
+        "seconds": 1.8
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 589,
+          "completion_tokens": 1037,
+          "total_tokens": 1626
+        },
+        "seconds": 6.5,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "New arrivals just dropped."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d18",
+      "expected": "possible_conflict",
+      "note": "",
+      "keyword": {
+        "status": "possible_conflict"
+      },
+      "llm_only": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 197,
+          "completion_tokens": 128,
+          "total_tokens": 325
+        },
+        "seconds": 2.1
+      },
+      "system": {
+        "status": "possible_conflict",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 699,
+          "total_tokens": 1295
+        },
+        "seconds": 4.2,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "You're invited: join us for the opening of our new showroom on Friday."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d19",
+      "expected": "cannot_check",
+      "note": "no promise on file",
+      "keyword": {
+        "status": "cannot_check"
+      },
+      "llm_only": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 160,
+          "completion_tokens": 262,
+          "total_tokens": 422
+        },
+        "seconds": 2.5
+      },
+      "system": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 559,
+          "completion_tokens": 325,
+          "total_tokens": 884
+        },
+        "seconds": 2.7,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Black Friday is here: up to 50% off everything."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "marketing",
+            "commitment": "none",
+            "quotes": [
+              "Cyber Monday: last chance for 50% off."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d20",
+      "expected": "no_conflict_observed",
+      "note": "required notice",
+      "keyword": {
+        "status": "no_conflict_observed"
+      },
+      "llm_only": {
+        "status": "no_conflict_observed",
+        "usage": {
+          "prompt_tokens": 197,
+          "completion_tokens": 155,
+          "total_tokens": 352
+        },
+        "seconds": 1.8
+      },
+      "system": {
+        "status": "cannot_check",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 926,
+          "total_tokens": 1522
+        },
+        "seconds": 5.4,
+        "candidates": {
+          "first": {
+            "ref": "clip-1",
+            "category": "service",
+            "commitment": "explicit",
+            "quotes": [
+              "Thanks for contacting us. We have updated your preferences.",
+              "Marketing emails for this account will stop from today."
+            ],
+            "stop_scope_indices": [
+              0
+            ]
+          },
+          "later": {
+            "ref": "clip-2",
+            "category": "unknown",
+            "commitment": "none",
+            "quotes": [
+              "Important: changes to our privacy policy take effect on 1 June."
+            ],
+            "stop_scope_indices": []
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Hand-authored synthetic pairs written by the developer; not a representative population.",
+    "Development and held-out sets were written together on 2026-10-12 before any run.",
+    "Expected labels are the author's; ambiguous real-world messages are under-represented."
+  ]
+}

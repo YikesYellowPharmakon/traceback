@@ -1,0 +1,13 @@
+#cloud-config
+# Minimal VM for the Traceback hosted demo. Provider keys are never placed in user data.
+users:
+  - name: traceback
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - __SSH_PUBLIC_KEY__
+package_update: true
+packages: [podman, caddy, curl, git, python3, uidmap, slirp4netns, fuse-overlayfs]
+runcmd:
+  - loginctl enable-linger traceback

@@ -1,0 +1,115 @@
+# Synthetic development only until container boundary checks pass on the target host.
+name: traceback-local
+
+x-runtime: &runtime
+  build: .
+  image: traceback-local:development
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  tmpfs: ['/tmp:rw,noexec,nosuid,size=64m']
+
+x-app-environment: &app-environment
+  TRACEBACK_DB_PATH: /data/traceback.sqlite
+  TRACEBACK_TRANSPORT: egress
+  TRACEBACK_EGRESS_SECRET_FILE: /run/secrets/gateway
+  TRACEBACK_CLOUD_ENABLED: ${TRACEBACK_CLOUD_ENABLED:-0}
+  TRACEBACK_PREVIEW: '0'
+
+services:
+  app:
+    <<: *runtime
+    environment:
+      <<: *app-environment
+      TRACEBACK_STATIC_DIR: /app/static
+      TRACEBACK_LOCAL_TOKEN_FILE: /run/secrets/local_access
+    ports: ['127.0.0.1:8000:8000']
+    networks: [application]
+    dns: ['127.0.0.1']
+    volumes: ['case_data:/data']
+    secrets: [gateway, local_access]
+    depends_on:
+      egress:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    <<: *runtime
+    profiles: [worker]
+    command: ['python', '-m', 'app.worker']
+    environment: *app-environment
+    networks: [application]
+    dns: ['127.0.0.1']
+    volumes: ['case_data:/data']
+    secrets: [gateway]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  egress:
+    <<: *runtime
+    command: ['uvicorn', 'app.egress.main:create_runtime_app', '--factory', '--host', '0.0.0.0', '--port', '8010', '--no-access-log']
+    environment:
+      TRACEBACK_EGRESS_SECRET_FILE: /run/secrets/gateway
+      TRACEBACK_EGRESS_LEDGER: /ledger/dispatch.sqlite
+      TRACEBACK_CLOUD_ENABLED: ${TRACEBACK_CLOUD_ENABLED:-0}
+      NEBIUS_MODEL: ${NEBIUS_MODEL:-}
+    networks: [application, provider_tunnel]
+    dns: ['127.0.0.1']
+    volumes: ['egress_ledger:/ledger']
+    secrets: [gateway, nebius, tavily]
+    depends_on: [proxy]
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  proxy:
+    image: ubuntu/squid:6.6-24.04_beta@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+    entrypoint: [/usr/sbin/squid]
+    command: ['-N', '-f', '/etc/squid/squid.conf']
+    user: '13:13'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=32m']
+    networks: [provider_tunnel, internet]
+    volumes:
+      - ./deploy/squid.conf:/etc/squid/squid.conf:ro
+
+  probe:
+    <<: *runtime
+    profiles: [verify]
+    command: ['python', '-m', 'http.server', '8081', '--bind', '0.0.0.0', '--directory', '/tmp']
+    networks: [internet]
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+networks:
+  application:
+    internal: true
+  provider_tunnel:
+    internal: true
+  internet: {}
+
+volumes:
+  case_data: {}
+  egress_ledger: {}
+
+secrets:
+  local_access:
+    file: ${TRACEBACK_CONTAINER_SECRETS_DIR:-./data/container}/local_access.key
+  gateway:
+    file: ${TRACEBACK_CONTAINER_SECRETS_DIR:-./data/container}/gateway.key
+  nebius:
+    file: ${TRACEBACK_CONTAINER_SECRETS_DIR:-./data/container}/nebius.key
+  tavily:
+    file: ${TRACEBACK_CONTAINER_SECRETS_DIR:-./data/container}/tavily.key

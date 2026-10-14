@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-09-16T17:03:58.721433+00:00",
+  "mode": "isolated_synthetic_compose_probe",
+  "passed": false,
+  "full_t10_verified": false,
+  "real_provider_calls": 0,
+  "cases": [],
+  "limitations": [
+    "Does not test successful live provider dispatch, DNS/IPC covert channels or all bypasses."
+  ],
+  "status": "unsupported_docker_not_found"
+}

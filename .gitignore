@@ -1,0 +1,39 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# node
+node_modules/
+.next/
+dist/
+build/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+
+# local data (personal data packages must never be committed)
+data/
+*.sqlite
+*.db
+uploads/
+
+# test artifacts / sqlite journals
+.ruff_cache/
+test-results/
+playwright-report/
+*.sqlite-*
+*.db-*
+*.tsbuildinfo

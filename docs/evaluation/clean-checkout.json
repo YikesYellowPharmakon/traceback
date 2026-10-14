@@ -1,0 +1,78 @@
+{
+  "source_revision": "66fa5f26bff08a2fe28c6d9f0f3314fe69e6ca18",
+  "scope": "fresh_detached_worktree_same_machine",
+  "platform": {
+    "system": "Darwin",
+    "release": "24.3.0",
+    "machine": "arm64"
+  },
+  "fresh_python_venv": true,
+  "fresh_npm_install": true,
+  "npm_lifecycle_scripts_enabled": false,
+  "existing_chromium_used": true,
+  "cloud_calls_requested": false,
+  "checks": [
+    {
+      "name": "ruff",
+      "exit_code": 0,
+      "elapsed_seconds": 0.65
+    },
+    {
+      "name": "backend_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 12.67
+    },
+    {
+      "name": "export_contracts",
+      "exit_code": 0,
+      "elapsed_seconds": 0.36
+    },
+    {
+      "name": "generate_types",
+      "exit_code": 0,
+      "elapsed_seconds": 0.92
+    },
+    {
+      "name": "contract_drift",
+      "exit_code": 0,
+      "elapsed_seconds": 0.02
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 3.08
+    },
+    {
+      "name": "browser_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 23.88
+    },
+    {
+      "name": "production_smoke",
+      "exit_code": 0,
+      "elapsed_seconds": 2.54
+    },
+    {
+      "name": "offline_evaluation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.22
+    },
+    {
+      "name": "license_notices",
+      "exit_code": 0,
+      "elapsed_seconds": 0.15
+    },
+    {
+      "name": "notice_drift",
+      "exit_code": 0,
+      "elapsed_seconds": 0.02
+    },
+    {
+      "name": "notice_in_build",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "generated_at": "2026-09-17T18:14:38.523016+00:00",
+  "passed": true
+}

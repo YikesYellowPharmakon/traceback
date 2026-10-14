@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "ArchiveMember": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "bytes": {
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "title": "ArchiveMember",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "traceback-case-archive-1",
+      "default": "traceback-case-archive-1",
+      "title": "Format",
+      "type": "string"
+    },
+    "goal_id": {
+      "format": "uuid",
+      "title": "Goal Id",
+      "type": "string"
+    },
+    "exported_at": {
+      "format": "date-time",
+      "title": "Exported At",
+      "type": "string"
+    },
+    "record_counts": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Record Counts",
+      "type": "object"
+    },
+    "members": {
+      "items": {
+        "$ref": "#/$defs/ArchiveMember"
+      },
+      "title": "Members",
+      "type": "array"
+    },
+    "encrypted": {
+      "const": false,
+      "default": false,
+      "title": "Encrypted",
+      "type": "boolean"
+    },
+    "snapshot_scope": {
+      "const": "selected_goal_only",
+      "default": "selected_goal_only",
+      "title": "Snapshot Scope",
+      "type": "string"
+    },
+    "warning": {
+      "default": "Includes original content. A snapshot is not deletion, sending, or proof of authenticity.",
+      "title": "Warning",
+      "type": "string"
+    }
+  },
+  "required": [
+    "goal_id",
+    "exported_at",
+    "record_counts",
+    "members"
+  ],
+  "title": "CaseArchiveManifest",
+  "type": "object"
+}

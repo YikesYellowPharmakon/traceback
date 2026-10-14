@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-12",
+  "mode": "live_providers_through_production_ui_synthetic_case",
+  "baseline_commit": "67d02ec",
+  "working_tree": "uncommitted UI refresh plus scripts/live_ui_acceptance.mjs",
+  "workbench": "scripts/live_local.py --enable-cloud, private directory outside the repository",
+  "driver": "scripts/live_ui_acceptance.mjs (prepare, dispatch, contact, export)",
+  "case": {
+    "company": "Nebius",
+    "provenance": "synthetic",
+    "evidence": ["confirmation.eml L2-L2", "later-message.txt L2-L2"],
+    "clip_text_source": "development case marketing_after_commitment; prompt was tuned on this text",
+    "attestations_and_contact_confirmation_by": "coding agent as acceptance input, not an independent human review"
+  },
+  "provider_calls": {
+    "total": 2,
+    "retries": 0,
+    "analysis": {
+      "provider": "nebius",
+      "endpoint": "https://api.tokenfactory.nebius.com/v1/chat/completions",
+      "requested_model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+      "plan_id": "cd861eac-2973-4661-a291-4bfc61b927e7",
+      "payload_sha256": "0353cc6dc211a767849fc3a3b064b9601ab2f02349fcd4920c38f0760b2ae256",
+      "plan_status": "consumed",
+      "outcome": "succeeded",
+      "error_code": null,
+      "dispatch_started_at": "2026-10-12T08:14:55.501154Z",
+      "completed_at": "2026-10-12T08:15:14.391399Z",
+      "usage": { "prompt_tokens": 408, "completion_tokens": 1579, "total_tokens": 1987 },
+      "candidates": [
+        { "ref": "clip-1", "category": "service", "commitment": "explicit" },
+        { "ref": "clip-2", "category": "marketing", "commitment": "none" }
+      ]
+    },
+    "search": {
+      "provider": "tavily",
+      "endpoint": "https://api.tavily.com/search",
+      "query": "Nebius official privacy contact",
+      "plan_id": "f5916bb9-f646-4e19-b770-51cfa0af400a",
+      "payload_sha256": "967ecb9e63a6432934386bdd3e2256c2dd8187b58f74eda40536bcb6d4f1ce22",
+      "plan_status": "consumed",
+      "outcome": "succeeded",
+      "error_code": null,
+      "dispatch_started_at": "2026-10-12T08:15:14.408544Z",
+      "completed_at": "2026-10-12T08:15:16.466057Z",
+      "usage": {},
+      "result_urls": [
+        "https://docs.nebius.com/legal/privacy",
+        "https://nebius.com/report-abuse",
+        "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+      ]
+    }
+  },
+  "ui_results": {
+    "comparison": { "status": "possible_conflict", "rule_version": "comparison-0.1", "expected_for_development_case": "possible_conflict" },
+    "contact": { "url": "https://docs.nebius.com/legal/privacy", "official_domain": "docs.nebius.com", "basis": "user_confirmed_search_result" },
+    "draft": {
+      "content_sha256": "30a0ed44a3d0d88d1ce103bbce5faf10d489840b8bde90f36ab3d4afd22d3d42",
+      "status": "exported",
+      "exported_bytes_match_body": true,
+      "sent": false
+    },
+    "audit_events": ["created", "created", "approved", "approved", "dispatch_started", "dispatch_succeeded", "dispatch_started", "dispatch_succeeded"],
+    "phone_390_no_horizontal_overflow": true
+  },
+  "browser": {
+    "stages": 4,
+    "external_requests": 0,
+    "page_errors": 0,
+    "console_errors": 0
+  },
+  "personal_data_sent": false,
+  "billed_cost": null,
+  "limitations": [
+    "One synthetic case whose text the prompt was tuned on; this is integration evidence, not model accuracy.",
+    "The UI has no execute control; each dispatch was one scripted POST to the workbench execute route after approval in the UI.",
+    "Account, chronology and official-contact confirmations were entered by the coding agent; no human reviewed the contact page.",
+    "Tavily returned no credit usage and no account balance was read; billed cost is unknown.",
+    "Provider identity is not independently attested; the model identifier is the requested one.",
+    "After reload the Review contact step shows Not reviewed although the exported draft keeps its recipient.",
+    "The exported draft names a real company from synthetic records and must not be sent.",
+    "Remaining 8 development cases, held-out set, human walkthrough, containers and public delivery are still open."
+  ]
+}

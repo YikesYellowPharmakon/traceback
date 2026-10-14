@@ -1,0 +1,22 @@
+# OpenShell provider profile: Tavily search, used only with the public company name.
+id: tavily-search
+display_name: Tavily Search
+description: Tavily web search API
+category: data
+credentials:
+  - name: api_key
+    description: Tavily API key
+    env_vars: [TAVILY_API_KEY]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints:
+  - host: api.tavily.com
+    port: 443
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow:
+          method: POST
+          path: /search
+binaries: [/usr/local/bin/python3.14]

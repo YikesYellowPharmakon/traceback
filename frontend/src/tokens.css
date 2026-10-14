@@ -1,0 +1,84 @@
+/*
+ * Design tokens, modelled on the iOS system palette: grouped grey page, white cards, one blue for interaction.
+ * Every colour, size, space and radius in style.css comes from here.
+ * Text tones clear 4.5:1 on every surface they are used on; --line-strong clears 3:1 for field edges.
+ * Theme IDs latte / hackerman are kept so saved preferences still apply.
+ */
+@layer tokens, base, components, layout;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Surfaces: page < card. Wells and fills sit inside cards. */
+    --bg:#f2f2f7; --surface:#ffffff; --well:#f2f2f7; --raised:#e5e5ea; --selected:#e3eefb; --side:#f7f7fa;
+    --fill:#7676801f; --fill-strong:#76768033; --thumb:#ffffff; --bar-bg:#f9f9fbcc;
+    --line:#e5e5ea; --line-strong:#85858b; --scrim:#00000066; --shadow:#00000024;
+
+    /* Depth. Cards float a little; keys are raised and sink when pressed; rows lift under the pointer. */
+    --card-shadow:0 0 0 .5px #0000000f,0 1px 2px #0000000a,0 10px 28px #0000000f;
+    --lift-shadow:0 0 0 .5px #00000014,0 2px 4px #0000000f,0 8px 20px #00000014;
+    --btn-bg:linear-gradient(180deg,#0a72de,#005fc4); --btn-bg-hover:linear-gradient(180deg,#0768cf,#0056b3);
+    --btn-shadow:inset 0 1px 0 #ffffff40,0 1px 2px #003a7a59,0 4px 12px #0066cc38;
+    --btn-shadow-hover:inset 0 1px 0 #ffffff40,0 2px 4px #003a7a59,0 8px 20px #0066cc4d;
+    --key-bg:linear-gradient(180deg,#ffffff,#f6f6f9); --key-bg-hover:linear-gradient(180deg,#ffffff,#eeeef2);
+    --key-shadow:0 0 0 .5px #00000024,0 1px 1.5px #0000001f,0 2px 5px #0000000f;
+    --key-shadow-press:inset 0 1px 3px #0000002e,0 0 0 .5px #00000024;
+    --inset:inset 0 1px 2px #0000000f;
+
+    /* Avatar tones: decorative, each dark enough for a white initial. */
+    --tone-0:linear-gradient(160deg,#0a72de,#005fc4); --tone-1:linear-gradient(160deg,#5e5ce6,#4a48c8); --tone-2:linear-gradient(160deg,#0c8090,#086a78);
+    --tone-3:linear-gradient(160deg,#b85c0a,#9c4c00); --tone-4:linear-gradient(160deg,#d6336c,#b8245a);
+
+    /* Text. */
+    --ink:#1c1c1e; --mute:#636366;
+
+    /* Accent is reserved for interaction: links, primary actions, selection. */
+    --accent:#0062c4; --accent-fill:#0066cc; --accent-hover:#0058b0; --on-accent:#ffffff; --focus:#0062c4; --ring:#0066cc47;
+
+    /* Meaning: foreground on plain surfaces, plus a tinted pair for badges and banners. */
+    --keep:#1e7a3c; --keep-bg:#e4f5e9; --keep-ink:#1a6b35;
+    --stop:#c4261d; --stop-bg:#fde9e7; --stop-ink:#b0221a;
+    --warn:#8a5700; --warn-bg:#fff2d9; --warn-ink:#7a4d00;
+    --info:#0062c4; --info-bg:#e5f0fb; --info-ink:#0058b0;
+    --neutral-bg:#ebebf0; --neutral-ink:#4a4a4f; --on-tone:#ffffff;
+
+    /* Type scale: 12 / 13 / 15 / 17 / 20 / 28. Nothing renders below --fs-xs. */
+    --fs-xs:12px; --fs-sm:13px; --fs-md:15px; --fs-h:17px; --fs-lg:20px; --fs-xl:28px;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Space Mono",monospace;
+
+    /* Space scale: 4 / 8 / 12 / 16 / 24 / 32. */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+
+    /* Radius: controls, cells, cards. */
+    --r-sm:10px; --r-md:12px; --r-lg:18px;
+
+    /* Controls: 40px with a pointer, 44px and up for touch. */
+    --control:40px; --segment:30px; --bar:52px; --rail:240px;
+  }
+  :root[data-theme=hackerman] {
+    color-scheme: dark;
+    --bg:#000000; --surface:#1c1c1e; --well:#2c2c2e; --raised:#3a3a3c; --selected:#15304f; --side:#0b0b0d;
+    --fill:#7676803d; --fill-strong:#76768066; --thumb:#636366; --bar-bg:#121214cc;
+    --line:#38383a; --line-strong:#7c7c82; --scrim:#000000b3; --shadow:#00000080;
+    --card-shadow:inset 0 1px 0 #ffffff0d,0 0 0 .5px #ffffff14,0 10px 28px #00000066;
+    --lift-shadow:inset 0 1px 0 #ffffff14,0 0 0 .5px #ffffff24,0 8px 20px #00000080;
+    --btn-shadow:inset 0 1px 0 #ffffff33,0 1px 2px #00000080,0 4px 14px #0a84ff40;
+    --btn-shadow-hover:inset 0 1px 0 #ffffff33,0 2px 4px #00000080,0 8px 22px #0a84ff59;
+    --key-bg:linear-gradient(180deg,#3d3d40,#323235); --key-bg-hover:linear-gradient(180deg,#404043,#363639);
+    --key-shadow:inset 0 1px 0 #ffffff14,0 0 0 .5px #ffffff1f,0 1px 2px #00000066;
+    --key-shadow-press:inset 0 1px 3px #00000080,0 0 0 .5px #ffffff1f;
+    --inset:inset 0 1px 2px #00000059;
+    --ink:#f5f5f7; --mute:#aeaeb4;
+    --accent:#6cb6ff; --accent-fill:#0070e0; --accent-hover:#0062c9; --on-accent:#ffffff; --focus:#6cb6ff; --ring:#6cb6ff59;
+    --keep:#30d158; --keep-bg:#12331c; --keep-ink:#5ee07f;
+    --stop:#ff6961; --stop-bg:#3d1a18; --stop-ink:#ff8a84;
+    --warn:#ffb340; --warn-bg:#3a2a0a; --warn-ink:#ffc266;
+    --info:#64b0ff; --info-bg:#12283f; --info-ink:#8cc4ff;
+    --neutral-bg:#2c2c2e; --neutral-ink:#c7c7cc; --on-tone:#1c1c1e;
+  }
+  /* Touch: taller controls, and 16px body text so focusing a field does not zoom the page. */
+  @media (pointer:coarse), (max-width:720px) { :root { --control:48px; --segment:44px; --fs-md:16px; --fs-xl:30px; } }
+  [data-density=compact] { --s4:12px; --s5:16px; }
+}

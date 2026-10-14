@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-12",
+  "purpose": "Choose the NVIDIA model for agent skills. One synthetic two-clip classification per configuration; latency is a single sample, not a benchmark.",
+  "endpoint": "https://api.tokenfactory.nebius.com/v1/chat/completions",
+  "prompt": "backend/app/privacy/plans.py SYSTEM at commit e27c317, strict json_schema AnalysisCandidates",
+  "input": "synthetic: explicit stop-marketing commitment + weekend-sale promotion",
+  "expected": [["clip-1", "service", "explicit"], ["clip-2", "marketing", "none"]],
+  "available_nvidia_models_usd_per_token": {
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B": {"prompt": 6e-08, "completion": 2.4e-07},
+    "nvidia/Nemotron-3_5-Lightning": {"prompt": 6e-08, "completion": 2.4e-07},
+    "nvidia/nemotron-3-super-120b-a12b": {"prompt": 3e-07, "completion": 9e-07},
+    "nvidia/Nemotron-3-Ultra-550b-a55b": {"prompt": 1e-06, "completion": 3e-06}
+  },
+  "runs": [
+    {"model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B", "thinking": "default", "seconds": 13.5, "completion_tokens": 1811, "finish": "stop", "result": [["clip-1", "service", "explicit"], ["clip-2", "marketing", "partial"]], "matches": false},
+    {"model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B", "thinking": "off", "seconds": 2.2, "completion_tokens": 139, "finish": "stop", "result": [["clip-1", "service", "partial"], ["clip-2", "marketing", "none"]], "matches": false},
+    {"model": "nvidia/Nemotron-3_5-Lightning", "thinking": "default", "seconds": 12.3, "completion_tokens": 3000, "finish": "length", "result": "free-text reasoning returned despite strict json_schema; not parseable", "matches": false},
+    {"model": "nvidia/nemotron-3-super-120b-a12b", "thinking": "default", "seconds": 5.0, "completion_tokens": 710, "finish": "stop", "result": [["clip-1", "service", "explicit"], ["clip-2", "marketing", "none"]], "matches": true},
+    {"model": "nvidia/nemotron-3-super-120b-a12b", "thinking": "off", "seconds": 2.0, "completion_tokens": 111, "finish": "stop", "result": [["clip-1", "service", "explicit"], ["clip-2", "marketing", "none"]], "matches": true}
+  ],
+  "thinking_off_parameter": {"chat_template_kwargs": {"enable_thinking": false}},
+  "decision": "Use nemotron-3-super-120b-a12b. Thinking off for classification/extraction (latency); thinking allowed for drafting if the eval shows benefit. One sample each; W6 evaluation decides final settings.",
+  "platform_feedback_candidates": [
+    "Nemotron-3.5-Lightning ignored response_format json_schema and emitted reasoning text until max_tokens.",
+    "Nano default thinking spends ~1.8k completion tokens on a two-sentence classification; the thinking switch is not documented next to structured outputs."
+  ]
+}
