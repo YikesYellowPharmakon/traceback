@@ -210,7 +210,8 @@ function NeedsYouCard({ event, company, onChanged }: { event: AgentEvent; compan
 
 function DemoStarter({ onStarted }: { onStarted: () => void }) {
   const { a } = useA()
-  const { setActive, goalWrites } = useRuntime()
+  const { setActive, goalWrites, state } = useRuntime()
+  const cloudOff = state.status === 'ready' && !state.caps.cloud_enabled
   const [company, setCompany] = useState('')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -233,6 +234,7 @@ function DemoStarter({ onStarted }: { onStarted: () => void }) {
       <input value={company} onChange={event => setCompany(event.target.value)} placeholder={a('demo_placeholder')} maxLength={80} required />
     </label>
     <p className="hint">{a('demo_note')}</p>
+    {cloudOff && <p className="callout" role="status">{a('demo_cloud_off')}</p>}
     <div className="actions">
       <button type="submit" disabled={busy || !goalWrites || !company.trim()}>{a('demo_start')}</button>
       <a className="linkkey secondary" href="#goal">{a('setup_own')}</a>

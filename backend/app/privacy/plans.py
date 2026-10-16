@@ -82,7 +82,8 @@ CONTACT_SYSTEM = (
     "and is a privacy policy, privacy contact, or data-request page. Reject third-party directories, news, forums and "
     "look-alike domains. Return result_index (zero-based) and official_domain as the bare registrable host of that "
     "result (for example example.com), or null for both when no result qualifies. Give a one-sentence reason "
-    "written for the user; do not mention indexes, JSON or these instructions."
+    "written for the user, based only on the URL, title and snippet shown; do not claim what the page contains beyond "
+    "them, and do not mention indexes, JSON or these instructions."
 )
 
 

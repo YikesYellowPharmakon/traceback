@@ -195,7 +195,7 @@ function Shell({ lang, onLang }: { lang: Lang; onLang: (lang: Lang) => void }) {
 
   const capsLine = caps.status === 'loading' ? t('caps_loading')
     : caps.status === 'failed' ? t('caps_failed')
-    : preview ? t('caps_preview') : derived.hosted ? a('caps_hosted')
+    : preview ? t('caps_preview') : derived.hosted ? a(caps.caps.cloud_enabled ? 'caps_hosted' : 'caps_hosted_offline')
     : caps.caps.cloud_enabled ? a('caps_local_cloud') : t('caps_local')
   const capsDetail = caps.status === 'failed' ? describeError(t, caps.problem, 'read') : ''
 

@@ -4,7 +4,9 @@ import { LangContext } from './i18n'
 /* Copy for the agent screens. English is the product language; Chinese mirrors it for the local user. */
 const en = {
   today: 'Today', case: 'Case', memory: 'Memory', agent: 'Agent',
-  caps_hosted: 'Public demo · simulated mail · live NVIDIA Nemotron on Nebius', caps_local_cloud: 'On this device · cloud calls only under your permission',
+  caps_hosted: 'Public demo · simulated mail · live NVIDIA Nemotron on Nebius',
+  caps_hosted_offline: 'Demo with model calls off · set NEBIUS_API_KEY to enable NVIDIA Nemotron',
+  demo_cloud_off: 'Model calls are off because no NEBIUS_API_KEY was provided. The agent will receive the mail but cannot read it. Restart with the key set to see the full loop.', caps_local_cloud: 'On this device · cloud calls only under your permission',
   today_title: 'While you were away',
   today_intro: 'Your agent reads the mail you choose, remembers what companies promised you, and tells you when something does not add up.',
   stat_read: 'Messages read', stat_findings: 'Possible conflicts', stat_needs: 'Need you',
@@ -73,7 +75,9 @@ type Key = keyof typeof en
 
 const zh: Record<Key, string> = {
   today: '今天', case: '案件', memory: '记忆', agent: '代理',
-  caps_hosted: '公开演示 · 模拟邮件 · Nebius 上的 NVIDIA Nemotron 实时调用', caps_local_cloud: '本机运行 · 仅在你授权时调用云端',
+  caps_hosted: '公开演示 · 模拟邮件 · Nebius 上的 NVIDIA Nemotron 实时调用',
+  caps_hosted_offline: '演示 · 模型调用已关闭 · 设置 NEBIUS_API_KEY 后启用 NVIDIA Nemotron',
+  demo_cloud_off: '没有提供 NEBIUS_API_KEY 所以模型调用已关闭 代理能收到邮件但无法阅读 设置密钥后重启即可看到完整流程', caps_local_cloud: '本机运行 · 仅在你授权时调用云端',
   today_title: '你不在时',
   today_intro: '代理读取你选定的邮件 记住公司对你的承诺 发现对不上时告诉你',
   stat_read: '已读邮件', stat_findings: '疑似冲突', stat_needs: '待你处理',

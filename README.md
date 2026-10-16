@@ -8,6 +8,8 @@ You told a shop: *"Keep my account and receipts, but stop the marketing."* They 
 
 Traceback keeps track. It runs in the background on your machine and reads only the mail you choose. It **remembers what each company promised you**, and when a later message contradicts that promise it tells you, quoting both emails word for word. It then finds the company's official privacy contact and drafts a polite follow-up for you to approve. It never sends anything on its own.
 
+![Today: what the agent did while you were away, and the one decision that needs you](docs/media/today.png)
+
 ## What the agent does
 
 | Step | Skill | Who decides |
@@ -21,6 +23,12 @@ Traceback keeps track. It runs in the background on your machine and reads only 
 | Tracks the reply window | `response_deadline`: calendar arithmetic | Code |
 
 The **Today** screen shows what happened while you were away and only the decisions that need you. **Case** shows the promise and a timeline. **Memory** lists everything the agent remembers. **Agent** is where you grant, limit and revoke what it may send.
+
+| Case: the remembered promise and a timeline | Draft written by Nemotron; recipient and excerpts added by code |
+|---|---|
+| ![Case](docs/media/case.png) | ![Draft review](docs/media/draft.png) |
+| **Agent: permissions you grant and the five skills** | **Memory: everything it remembers, editable and forgettable** |
+| ![Agent](docs/media/agent.png) | ![Memory](docs/media/memory.png) |
 
 ## Why it can be trusted with your mail
 
@@ -128,20 +136,7 @@ npm --prefix frontend run test:e2e                                       # 55 br
 
 ## Architecture
 
-```text
- watched folder / simulated inbox
-            │
-            ▼
-   local SQLite (mail, memory, cases) ──► agent loop (background, at-most-once steps)
-                                                 │
-       standing grant (purposes, daily limit) ───┤  immutable plan + hash + audit
-                                                 ▼
-          Nebius Token Factory: NVIDIA Nemotron 3 Super      Tavily (company name only)
-                                                 │
-            quote validation + deterministic rule + domain check
-                                                 ▼
-             Today / Case / Memory ─► you approve ─► exported draft (never auto-sent)
-```
+![Traceback architecture: the agent runs inside an NVIDIA OpenShell sandbox and may only call Nemotron on Nebius Token Factory and Tavily search](docs/media/architecture.svg)
 
 Backend: FastAPI, Pydantic and SQLite. Frontend: React and TypeScript. Contracts: [docs/contracts.md](docs/contracts.md).
 
