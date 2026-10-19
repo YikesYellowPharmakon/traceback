@@ -2,7 +2,8 @@ import { type Page } from '@playwright/test'
 
 /* Outbound plans and their audit trail live on their own page. */
 export async function revealOutbound(page: Page) {
-  await page.getByRole('link', { name: 'Outbound', exact: true }).click()
+  // In-page navigation keeps selected excerpts, which live in memory.
+  await page.evaluate(() => { window.location.hash = '#outbound' })
 }
 
 /* The audit log is folded under the plans; open it before reading its rows. */

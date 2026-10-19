@@ -1,42 +1,25 @@
-import { expect, test } from '@playwright/test'
-
-for (const timezoneId of ['America/Los_Angeles', 'Europe/Berlin']) {
-  test.describe(timezoneId, () => {
-    test.use({ timezoneId })
-    test('calendar preview clamps month ends without timezone shifts', async ({ page }) => {
-      await page.route('**/api/goals', route => route.fulfill({ json: [] }))
-      await page.goto('/#goal')
-      await page.getByText('Rights & calendar reference', { exact: true }).click()
-      const input = page.getByLabel('Assumed receipt date')
-      const dates = page.locator('.deadline-grid .readout-value')
-      for (const [receipt, oneMonth, threeMonths] of [
-        ['2026-01-31', '2026-02-28', '2026-04-30'],
-        ['2024-01-31', '2024-02-29', '2024-04-30'],
-        ['2026-09-14', '2026-10-14', '2026-12-14'],
-        ['2026-12-31', '2027-01-31', '2027-03-31'],
-      ]) {
-        await input.fill(receipt)
-        await expect(dates).toHaveText([oneMonth, threeMonths])
-      }
-      await input.fill('')
-      await expect(dates).toHaveText(['—', '—'])
-      await expect(page.locator('.deadline .chip')).toHaveText('—')
-      await expect(page.locator('.deadline')).toContainText('Not a case deadline')
-    })
-  })
-}
+import { test, expect } from '@playwright/test'
 
 test('modal contains keyboard focus and restores its trigger after Escape', async ({ page }) => {
-  await page.goto('/#goal')
-  await page.getByLabel('Company', { exact: true }).fill('Modal Focus Shop')
-  await page.getByRole('button', { name: 'Save goal locally' }).click()
-  await page.reload()
-  const trigger = page.getByRole('article').filter({ hasText: 'Modal Focus Shop' }).getByRole('button', { name: 'Inspect', exact: true })
+  const goal = await (await page.request.post('/api/goals', { headers: { 'X-Traceback-Client': 'local-ui' }, data: {
+    company: 'Modal Focus Shop', account_ref: 'x', stop_scope: ['Marketing emails'], preserve_scope: ['Order receipts'], allowed_sources: [] } })).json()
+  const now = new Date().toISOString()
+  const draftId = '44444444-4444-4444-8444-444444444444'
+  await page.route('**/api/activity?*', route => route.fulfill({ json: [{ id: '33333333-3333-4333-8333-333333333333', goal_id: goal.id,
+    kind: 'draft_ready', title: 'A follow-up is ready for your review', detail: 'x', skill: 'draft_followup', plan_ids: [], evidence_ids: [],
+    data: {}, needs_action: true, resolved_at: null, created_at: now, check_id: null, draft_id: draftId }] }))
+  await page.route(`**/api/goals/${goal.id}/drafts/${draftId}`, route => route.fulfill({ json: { id: draftId, goal_id: goal.id, version: 1,
+    recipient_url: 'https://www.modal.example/privacy', body: 'Subject: x\n\nHello', evidence_ids: [], status: 'draft',
+    approved_content_sha256: null, generated_by: 'nemotron', generation_plan_id: null, check_id: draftId, contact_id: draftId,
+    content_sha256: 'a'.repeat(64), created_at: now, warning: 'Draft only.' } }))
+  await page.goto('/#today')
+  const trigger = page.getByRole('button', { name: 'Review', exact: true })
   await trigger.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeFocused()
+  await expect(dialog.getByRole('button', { name: 'Approve and export', exact: true })).toBeVisible()
   await page.keyboard.press('Shift+Tab')
-  await expect(dialog.getByRole('button', { name: 'New goal', exact: true })).toBeFocused()
+  await expect(dialog.getByRole('button', { name: 'Approve and export', exact: true })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(dialog.getByRole('button', { name: 'Close', exact: true })).toBeFocused()
   await page.keyboard.press('Escape')

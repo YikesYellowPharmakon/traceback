@@ -10,13 +10,18 @@ const HOSTILE = [
 ].join('\n')
 
 async function useNewGoal(page: Page, company: string, manualImport: boolean) {
-  await page.goto('/#goal')
-  await page.getByLabel('Company', { exact: true }).fill(company)
-  const manual = page.getByLabel('Allow manually selected files')
-  if (manualImport) await manual.check()
-  else await manual.uncheck()
-  await page.getByRole('button', { name: 'Save goal locally' }).click()
-  await expect(page.getByRole('status')).toContainText('Goal saved locally')
+  if (!manualImport) {
+    // The goal form always allows manual import now; the "not allowed" case comes from the API.
+    const created = await page.request.post('/api/goals', { headers: { 'X-Traceback-Client': 'local-ui' }, data: {
+      company, account_ref: 'synthetic', stop_scope: ['Marketing emails'], preserve_scope: ['Order receipts'], allowed_sources: [] } })
+    expect(created.status()).toBe(201)
+    await page.goto('/#goal')
+  } else {
+    await page.goto('/#goal')
+    await page.getByLabel('Company', { exact: true }).fill(company)
+    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(page.getByRole('status')).toContainText('Saved')
+  }
   await page.getByRole('article').filter({ hasText: company }).getByRole('button', { name: 'Use', exact: true }).click()
   await expect(page.getByRole('article').filter({ hasText: company })).toContainText('In use')
 }
@@ -62,7 +67,7 @@ test('import a synthetic TXT, keep it after reload, render hostile text as text,
   // Reload: the active goal is restored from storage and the evidence is read again from the API.
   await page.reload()
   await expect(page.getByRole('article').filter({ hasText: 'hostile.txt' })).toHaveCount(1)
-  await expect(page.locator('.bench-goal')).toContainText('Import Shop A')
+  await expect(page.locator('.goal-pill')).toContainText('Import Shop A')
 
   // Same bytes again: duplicate, one card, original kept.
   await page.getByLabel('Synthetic .eml or .txt').setInputFiles({ name: 'hostile.txt', mimeType: 'text/plain', buffer: Buffer.from(HOSTILE, 'utf8') })
@@ -73,7 +78,7 @@ test('import a synthetic TXT, keep it after reload, render hostile text as text,
   // Another goal must not see this evidence.
   await useNewGoal(page, 'Import Shop B', true)
   await page.goto('/#evidence')
-  await expect(page.locator('.bench-goal')).toContainText('Import Shop B')
+  await expect(page.locator('.goal-pill')).toContainText('Import Shop B')
   await expect(page.getByText('No evidence imported for this goal yet.')).toBeVisible()
   await expect(page.getByRole('article').filter({ hasText: 'hostile.txt' })).toHaveCount(0)
   expect(external).toEqual([])
@@ -191,5 +196,5 @@ test('older evidence remains reachable after duplicate and new imports; late pag
   } finally { release() }
   await settled
   await expect(cards).toHaveCount(0)
-  await expect(page.locator('.bench-goal')).toContainText('Synthetic Paging Empty Destination')
+  await expect(page.locator('.goal-pill')).toContainText('Synthetic Paging Empty Destination')
 })

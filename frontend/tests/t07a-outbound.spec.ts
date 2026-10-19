@@ -6,9 +6,8 @@ import { openAudit, revealOutbound } from './helpers'
 async function useNewGoal(page: Page, company: string) {
   await page.goto('/#goal')
   await page.getByLabel('Company', { exact: true }).fill(company)
-  await page.getByLabel('Allow manually selected files').check()
-  await page.getByRole('button', { name: 'Save goal locally' }).click()
-  await expect(page.getByRole('status')).toContainText('Goal saved locally')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Saved')
   await page.getByRole('article').filter({ hasText: company }).getByRole('button', { name: 'Use', exact: true }).click()
   await expect(page.getByRole('article').filter({ hasText: company })).toContainText('In use')
 }

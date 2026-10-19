@@ -22,7 +22,7 @@ From the mail you give it, it:
 - **drafts** a follow-up for you to approve;
 - **tracks** the one-month reply window.
 
-The **Today** screen shows what happened while you were away and only the decisions that need you.
+The **Home** screen shows what happened while you were away and only the decisions that need you.
 
 ## How we built it
 
@@ -61,6 +61,6 @@ Running inside OpenShell surfaced one more real bug. The model named a stop-list
 
 ## Try it
 
-- **Test build, no install:** open the repository in GitHub Codespaces and enter the API keys from the private testing instructions. On **Today**, type a company name and press **Start the agent**.
+- **Test build, no install:** open the repository in GitHub Codespaces and enter the API keys from the private testing instructions. On **Home**, type a company name and press **Start watching**.
 - **Container image:** `ghcr.io/yikesyellowpharmakon/traceback:latest`.
 - **Method and evidence:** `docs/evaluation/`.

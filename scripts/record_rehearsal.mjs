@@ -54,7 +54,7 @@ export async function recordRehearsal({ browser, storageState, workbench, root, 
     await page.goto(`${origin}/#goal`)
     await page.getByRole('article').filter({ hasText: company }).getByRole('button', { name: 'Use', exact: true }).click()
     await page.goto(`${origin}/#follow-up`)
-    await expect(page.locator('.bench-goal')).toContainText(company)
+    await expect(page.locator('.goal-pill')).toContainText(company)
   }
   try {
     const conflict = workbench.scenarios.find(row => row.scenario === 'conflict')

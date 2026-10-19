@@ -4,8 +4,8 @@ import { openBuilder, openStep } from './helpers'
 async function useGoal(page: Page, company: string) {
   await page.goto('/#goal')
   await page.getByLabel('Company', { exact: true }).fill(company)
-  await page.getByRole('button', { name: 'Save goal locally' }).click()
-  await expect(page.getByRole('status')).toContainText('Goal saved locally')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Saved')
   await page.getByRole('article').filter({ hasText: company }).getByRole('button', { name: 'Use', exact: true }).click()
 }
 
@@ -19,7 +19,7 @@ test('live checks and drafts stay empty on the real API and do not leak across g
   await expect(page.getByRole('heading', { name: 'Follow-up', exact: true })).toBeVisible()
   await useGoal(page, 'Second Review Shop')
   await page.goto('/#follow-up')
-  await expect(page.locator('.bench-goal')).toContainText('Second Review Shop')
+  await expect(page.locator('.goal-pill')).toContainText('Second Review Shop')
   await expect(page.getByText('No comparison has been generated for this goal.')).toBeVisible()
   await openStep(page, 'Review draft')
   await expect(page.getByText('No draft has been generated for this goal.')).toBeVisible()
@@ -175,7 +175,7 @@ async function mockWorkbench(page: Page, opts?: {
 async function openGoalA(page: Page) {
   await page.addInitScript(id => localStorage.setItem('traceback.active-goal', id), GOAL_A.id)
   await page.goto('/#follow-up')
-  await expect(page.locator('.bench-goal')).toContainText('Fixture Conflict Shop')
+  await expect(page.locator('.goal-pill')).toContainText('Fixture Conflict Shop')
 }
 
 test('route fixture: a successful comparison shows the server status and citations', async ({ page }) => {
@@ -321,7 +321,7 @@ test('route fixture: switching goals clears the previous comparison', async ({ p
   await page.goto('/#goal')
   await page.getByRole('article').filter({ hasText: 'Fixture Empty Shop' }).getByRole('button', { name: 'Use', exact: true }).click()
   await page.goto('/#follow-up')
-  await expect(page.locator('.bench-goal')).toContainText('Fixture Empty Shop')
+  await expect(page.locator('.goal-pill')).toContainText('Fixture Empty Shop')
   await expect(page.getByText('No comparison has been generated for this goal.')).toBeVisible()
   await expect(page.locator('.review-stack').getByText('A later marketing candidate')).toHaveCount(0)
 })
@@ -633,7 +633,7 @@ test('route fixture: a late plan history page cannot populate another goal', asy
     await page.goto('/#goal')
     await page.getByRole('article').filter({ hasText: 'Fixture Empty Shop' }).getByRole('button', { name: 'Use', exact: true }).click()
     await page.goto('/#follow-up')
-    await expect(page.locator('.bench-goal')).toContainText('Fixture Empty Shop')
+    await expect(page.locator('.goal-pill')).toContainText('Fixture Empty Shop')
   } finally { release() }
   await settled
   await expect(page.getByLabel('Succeeded analysis')).toHaveCount(0)

@@ -8,7 +8,7 @@ You told a shop: *"Keep my account and receipts, but stop the marketing."* They 
 
 Traceback keeps track. It runs in the background on your machine and reads only the mail you choose. It **remembers what each company promised you**, and when a later message contradicts that promise it tells you, quoting both emails word for word. It then finds the company's official privacy contact and drafts a polite follow-up for you to approve. It never sends anything on its own.
 
-![Today: what the agent did while you were away, and the one decision that needs you](docs/media/today.png)
+![Home: the one decision that needs you, and the two emails that broke the promise, quoted word for word](docs/media/today.png)
 
 ## What the agent does
 
@@ -22,11 +22,11 @@ Traceback keeps track. It runs in the background on your machine and reads only 
 | Writes the follow-up | `draft_followup`: Nemotron writes the prose | Code fixes the recipient and appends verbatim excerpts; **you** approve and export it |
 | Tracks the reply window | `response_deadline`: calendar arithmetic | Code |
 
-The **Today** screen shows what happened while you were away and only the decisions that need you. **Case** shows the promise and a timeline. **Memory** lists everything the agent remembers. **Agent** is where you grant, limit and revoke what it may send.
+**Home** shows only the decisions that need you and what the agent did while you were away. **Receipts** shows the company's promise and every email checked against it. **Memory** lists everything the agent remembers. **Agent** is where you turn it on, limit it and turn it off.
 
-| Case: the remembered promise and a timeline | Draft written by Nemotron; recipient and excerpts added by code |
+| Receipts: the remembered promise and each email checked against it | Draft written by Nemotron; recipient and excerpts added by code |
 |---|---|
-| ![Case](docs/media/case.png) | ![Draft review](docs/media/draft.png) |
+| ![Receipts](docs/media/case.png) | ![Draft review](docs/media/draft.png) |
 | **Agent: permissions you grant and the five skills** | **Memory: everything it remembers, editable and forgettable** |
 | ![Agent](docs/media/agent.png) | ![Memory](docs/media/memory.png) |
 
@@ -80,7 +80,7 @@ The structured agent makes no false accusations. The direct LLM judge accused co
 **Test build, no installation:** [Open in GitHub Codespaces](https://codespaces.new/YikesYellowPharmakon/traceback).
 1. When prompted, enter `NEBIUS_API_KEY` and `TAVILY_API_KEY`. Judges can use the keys in the private testing instructions.
 2. Wait for the Traceback tab to open.
-3. On **Today**, type a company name and press **Start the agent**. Three simulated emails arrive over about 45 seconds, and the agent reads them live with Nemotron.
+3. On **Home**, type a company name and press **Start watching**. Three simulated emails arrive over about 45 seconds, and the agent reads them live with Nemotron.
 
 Each browser session gets a private synthetic workspace, and file uploads are disabled in this mode.
 
@@ -116,7 +116,7 @@ Start the agent:
   --provider-config ~/.config/traceback/providers.env --enable-cloud --agent-loop --daily-limit 50
 ```
 
-Open http://127.0.0.1:8000 and unlock with the token stored in the directory's `local-access.key`. On **Today**, enter a company name to start the simulated inbox. Without keys or `--enable-cloud`, the app runs fully offline: the agent stores mail but makes no calls.
+Open http://127.0.0.1:8000 and unlock with the token stored in the directory's `local-access.key`. On **Home**, enter a company name to start the simulated inbox. Without keys or `--enable-cloud`, the app runs fully offline: the agent stores mail but makes no calls.
 
 To feed it your own synthetic `.eml`/`.txt` files, start a folder watcher next to it. It only imports files; the running app does the reading:
 

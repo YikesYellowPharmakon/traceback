@@ -2,13 +2,18 @@ import { execFileSync } from 'node:child_process'
 import { expect, test, type Page, type Route } from '@playwright/test'
 
 async function useGoal(page: Page, company: string, manualImport = false) {
-  await page.goto('/#goal')
-  await page.getByLabel('Company', { exact: true }).fill(company)
-  const manual = page.getByLabel('Allow manually selected files')
-  if (manualImport) await manual.check()
-  else await manual.uncheck()
-  await page.getByRole('button', { name: 'Save goal locally' }).click()
-  await expect(page.getByRole('status')).toContainText('Goal saved locally')
+  if (!manualImport) {
+    // The goal form always allows manual import now; the "not allowed" case comes from the API.
+    const created = await page.request.post('/api/goals', { headers: { 'X-Traceback-Client': 'local-ui' }, data: {
+      company, account_ref: 'synthetic', stop_scope: ['Marketing emails'], preserve_scope: ['Order receipts'], allowed_sources: [] } })
+    expect(created.status()).toBe(201)
+    await page.goto('/#goal')
+  } else {
+    await page.goto('/#goal')
+    await page.getByLabel('Company', { exact: true }).fill(company)
+    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(page.getByRole('status')).toContainText('Saved')
+  }
   const card = page.getByRole('article').filter({ hasText: company })
   await card.getByRole('button', { name: 'Use', exact: true }).click()
   return card
@@ -116,7 +121,7 @@ async function openArchiveGoal(page: Page) {
   await page.addInitScript(id => localStorage.setItem('traceback.active-goal', id), GOAL_A.id)
   await page.goto('/#follow-up')
   await page.getByText('Download & case tools', { exact: true }).click()
-  await expect(page.locator('.bench-goal')).toContainText('Fixture Archive Shop')
+  await expect(page.locator('.goal-pill')).toContainText('Fixture Archive Shop')
 }
 
 test('route fixture: 413 and 401 archive failures do not claim a download', async ({ page }) => {
@@ -163,7 +168,7 @@ test('route fixture: switching goals cancels an in-flight archive', async ({ pag
   await page.getByRole('article').filter({ hasText: 'Fixture Other Shop' }).getByRole('button', { name: 'Use', exact: true }).click()
   await page.goto('/#follow-up')
   await page.getByText('Download & case tools', { exact: true }).click()
-  await expect(page.locator('.bench-goal')).toContainText('Fixture Other Shop')
+  await expect(page.locator('.goal-pill')).toContainText('Fixture Other Shop')
   release()
   await expect(page.getByRole('checkbox', { name: 'I understand this download includes original files and is not encrypted' })).not.toBeChecked()
   await expect(page.getByRole('status').filter({ hasText: 'Case ZIP downloaded' })).toHaveCount(0)
